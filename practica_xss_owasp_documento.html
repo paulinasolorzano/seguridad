@@ -1,0 +1,592 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .doc-root {
+    background: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    color: #1a1a1a;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 3rem;
+  }
+
+  .header-band {
+    background: #0C447C;
+    padding: 2rem 2.5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-band::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 28px;
+    background: #ffffff;
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .header-band .institution {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #85B7EB;
+    margin-bottom: 0.5rem;
+  }
+  .header-band h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  .header-band .subtitle {
+    font-size: 14px;
+    color: #B5D4F4;
+    font-weight: 300;
+  }
+  .meta-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .meta-chip {
+    font-size: 11px;
+    font-weight: 500;
+    color: #E6F1FB;
+    background: rgba(255,255,255,0.12);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 0.5px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .body {
+    padding: 2rem 2.5rem;
+  }
+
+  /* OWASP section */
+  .owasp-banner {
+    background: #E6F1FB;
+    border-left: 4px solid #0C447C;
+    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 2rem;
+  }
+  .owasp-banner .label {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #185FA5;
+    margin-bottom: 0.3rem;
+  }
+  .owasp-banner h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: #0C447C;
+    margin-bottom: 0.5rem;
+  }
+  .owasp-banner p {
+    font-size: 13.5px;
+    color: #185FA5;
+    line-height: 1.65;
+  }
+
+  .owasp-top10 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    margin: 1.2rem 0 2rem;
+  }
+  .owasp-item {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    position: relative;
+  }
+  .owasp-item:hover { border-color: #378ADD; }
+  .owasp-item.highlight {
+    border: 2px solid #0C447C;
+    background: #E6F1FB;
+  }
+  .owasp-item .rank {
+    font-size: 10px;
+    font-weight: 500;
+    color: #888780;
+    margin-bottom: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+  .owasp-item.highlight .rank { color: #185FA5; }
+  .owasp-item .name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #2C2C2A;
+    line-height: 1.3;
+  }
+  .owasp-item.highlight .name { color: #0C447C; }
+  .owasp-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    font-size: 9px;
+    font-weight: 500;
+    background: #0C447C;
+    color: #E6F1FB;
+    padding: 2px 6px;
+    border-radius: 20px;
+  }
+
+  /* Section headings */
+  .section {
+    margin-bottom: 2rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .section-num {
+    width: 26px; height: 26px;
+    background: #0C447C;
+    color: #E6F1FB;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: #1a1a1a;
+  }
+
+  p { font-size: 14px; line-height: 1.7; color: #2C2C2A; margin-bottom: 0.8rem; }
+
+  /* Code blocks */
+  .code-block {
+    background: #F1EFE8;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 0.8rem 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #2C2C2A;
+    overflow-x: auto;
+    position: relative;
+  }
+  .code-block .code-label {
+    position: absolute;
+    top: 8px; right: 10px;
+    font-size: 10px;
+    font-weight: 500;
+    color: #888780;
+    letter-spacing: 0.08em;
+  }
+  .code-block .vulnerable { color: #A32D2D; }
+  .code-block .safe { color: #3B6D11; }
+  .code-block .comment { color: #888780; font-style: italic; }
+
+  /* Compare cards */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 1rem 0;
+  }
+  .compare-card {
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .compare-card.bad {
+    background: #FCEBEB;
+    border: 1px solid #F09595;
+  }
+  .compare-card.good {
+    background: #EAF3DE;
+    border: 1px solid #97C459;
+  }
+  .compare-card .card-label {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .compare-card.bad .card-label { color: #A32D2D; }
+  .compare-card.good .card-label { color: #3B6D11; }
+  .compare-card code {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    display: block;
+    color: #2C2C2A;
+  }
+
+  /* Activity steps */
+  .steps {
+    counter-reset: step-counter;
+    list-style: none;
+    margin: 0.8rem 0;
+  }
+  .step-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1rem;
+    align-items: flex-start;
+  }
+  .step-dot {
+    width: 22px; height: 22px;
+    background: #E6F1FB;
+    border: 1.5px solid #185FA5;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: #0C447C;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content { flex: 1; }
+  .step-content strong {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #1a1a1a;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .step-content p { font-size: 13px; margin: 0; }
+
+  .xss-payload {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: #FCEBEB;
+    border: 1px solid #F09595;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: #A32D2D;
+    margin: 0.5rem 0;
+  }
+
+  /* Notes/callout */
+  .callout {
+    background: #FAEEDA;
+    border-left: 3px solid #EF9F27;
+    border-radius: 0 8px 8px 0;
+    padding: 0.9rem 1.1rem;
+    margin: 1rem 0;
+    font-size: 13px;
+    color: #633806;
+    line-height: 1.6;
+  }
+  .callout strong { font-weight: 500; }
+
+  /* Conclusions */
+  .conclusion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 1rem;
+  }
+  .conclusion-item {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 8px;
+    padding: 0.9rem;
+    background: #ffffff;
+  }
+  .conclusion-item i {
+    font-size: 20px;
+    color: #0C447C;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .conclusion-item span {
+    font-size: 12.5px;
+    color: #2C2C2A;
+    line-height: 1.5;
+  }
+
+  /* Notes area */
+  .notes-section {
+    margin-top: 2rem;
+    border: 1px dashed #B5D4F4;
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    background: #F6FAFF;
+  }
+  .notes-section label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #185FA5;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .notes-section textarea {
+    width: 100%;
+    min-height: 130px;
+    border: 0.5px solid #B5D4F4;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    color: #1a1a1a;
+    background: #ffffff;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  .notes-section textarea:focus { outline: none; border-color: #378ADD; }
+  .notes-section textarea::placeholder { color: #B4B2A9; }
+  .notes-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 0.7rem;
+    flex-wrap: wrap;
+  }
+  .notes-actions button {
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.12s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary {
+    background: #0C447C;
+    color: #E6F1FB;
+    border: none;
+  }
+  .btn-primary:hover { background: #185FA5; }
+  .btn-secondary {
+    background: transparent;
+    color: #185FA5;
+    border: 1px solid #B5D4F4;
+  }
+  .btn-secondary:hover { background: #E6F1FB; }
+
+  .saved-note {
+    margin-top: 0.7rem;
+    background: #EAF3DE;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: #3B6D11;
+    display: none;
+  }
+  .saved-note i { margin-right: 4px; }
+
+  .footer-bar {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #888780;
+  }
+  .footer-bar span { font-weight: 500; }
+</style>
+
+<div class="doc-root">
+  <div class="header-band">
+    <div class="institution">Ingeniería en Desarrollo y Gestión de Software</div>
+    <h1>Práctica: Análisis de Vulnerabilidades XSS</h1>
+    <div class="subtitle">Seguridad en el Desarrollo de Aplicaciones</div>
+    <div class="meta-row">
+      <div class="meta-chip"><i class="ti ti-calendar" aria-hidden="true"></i> 2025</div>
+      <div class="meta-chip"><i class="ti ti-shield" aria-hidden="true"></i> OWASP A03:2021</div>
+      <div class="meta-chip"><i class="ti ti-code" aria-hidden="true"></i> JavaScript · HTML</div>
+      <div class="meta-chip"><i class="ti ti-clock" aria-hidden="true"></i> 90 minutos</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- OWASP Relation -->
+    <div class="owasp-banner">
+      <div class="label">Fundamento teórico · OWASP Top 10</div>
+      <h2>¿Qué relación tiene esta práctica con OWASP?</h2>
+      <p>OWASP (Open Worldwide Application Security Project) es la organización de referencia global en seguridad web. Publica el <strong>OWASP Top 10</strong>, una lista actualizada de las vulnerabilidades más críticas en aplicaciones web. Esta práctica aborda directamente la categoría <strong>A03:2021 – Injection</strong>, que agrupa los ataques de inyección de código, incluyendo XSS (Cross-Site Scripting).</p>
+    </div>
+
+    <div class="owasp-top10">
+      <div class="owasp-item"><div class="rank">A01:2021</div><div class="name">Broken Access Control</div></div>
+      <div class="owasp-item"><div class="rank">A02:2021</div><div class="name">Cryptographic Failures</div></div>
+      <div class="owasp-item highlight"><div class="rank">A03:2021</div><div class="name">Injection · XSS</div><div class="owasp-badge">Esta práctica</div></div>
+      <div class="owasp-item"><div class="rank">A04:2021</div><div class="name">Insecure Design</div></div>
+      <div class="owasp-item"><div class="rank">A05:2021</div><div class="name">Security Misconfiguration</div></div>
+      <div class="owasp-item"><div class="rank">A06:2021</div><div class="name">Vulnerable Components</div></div>
+      <div class="owasp-item"><div class="rank">A07:2021</div><div class="name">Auth Failures</div></div>
+      <div class="owasp-item"><div class="rank">A08:2021</div><div class="name">Data Integrity Failures</div></div>
+      <div class="owasp-item"><div class="rank">A09:2021</div><div class="name">Security Logging</div></div>
+      <div class="owasp-item"><div class="rank">A10:2021</div><div class="name">SSRF</div></div>
+    </div>
+
+    <div class="callout">
+      <strong>A03:2021 – Injection:</strong> Un atacante puede inyectar datos maliciosos que la aplicación interpreta como código. XSS es un subtipo donde ese código es JavaScript ejecutado en el navegador de la víctima, permitiendo robo de sesiones, redireccionamiento a sitios maliciosos o modificación del contenido visible.
+    </div>
+
+    <!-- Objetivo -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title">Objetivo de la práctica</div>
+      </div>
+      <p>Identificar, reproducir y corregir una vulnerabilidad de tipo XSS (Cross-Site Scripting) en una aplicación web desarrollada con JavaScript, comprendiendo su relación con la categoría <strong>A03:2021 – Injection</strong> del OWASP Top 10 y aplicando buenas prácticas de sanitización de entradas.</p>
+    </div>
+
+    <!-- Concepto XSS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title">¿Qué es XSS?</div>
+      </div>
+      <p>XSS (Cross-Site Scripting) ocurre cuando una aplicación web inserta datos no validados en el DOM sin sanitizarlos, permitiendo que un atacante inyecte scripts ejecutables en el navegador de otras personas.</p>
+      <div class="compare-grid">
+        <div class="compare-card bad">
+          <div class="card-label">Código vulnerable</div>
+          <code>resultado.innerHTML =<br>"&lt;p&gt;" + entrada + "&lt;/p&gt;";<br><br><span style="color:#A32D2D;font-size:11px">// ⚠ innerHTML interpreta HTML y JS</span></code>
+        </div>
+        <div class="compare-card good">
+          <div class="card-label">Código seguro</div>
+          <code>const p = document.createElement('p');<br>p.textContent = entrada;<br>resultado.appendChild(p);<br><span style="color:#3B6D11;font-size:11px">// ✓ textContent escapa el input</span></code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actividades -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-title">Actividades paso a paso</div>
+      </div>
+
+      <ul class="steps">
+        <li class="step-item">
+          <div class="step-dot">1</div>
+          <div class="step-content">
+            <strong>Crear carpeta 1 — versión insegura</strong>
+            <p>Crea <code>index.html</code> con el formulario y referencia <code>app-inseguro.js</code> (usa <code>innerHTML</code>). Abre en <code>http://localhost/practicaxss1/index.html</code>.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-dot">2</div>
+          <div class="step-content">
+            <strong>Ejecutar el payload de prueba</strong>
+            <p>Ingresa en el campo de comentario:</p>
+            <div class="xss-payload">&lt;img src=x onerror="alert('XSS funcionando')"&gt;</div>
+            <p>Observa la alerta en pantalla. El navegador ejecutó código malicioso inyectado.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-dot">3</div>
+          <div class="step-content">
+            <strong>Analizar la vulnerabilidad</strong>
+            <p>Identifica la línea exacta en <code>app-inseguro.js</code> que provoca el XSS. Documenta por qué <code>innerHTML</code> es peligroso.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-dot">4</div>
+          <div class="step-content">
+            <strong>Crear carpeta 2 — versión segura</strong>
+            <p>Modifica <code>app-seguro.js</code> usando <code>textContent</code> y <code>createElement</code>. Verifica que el mismo payload ya no ejecuta la alerta.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-dot">5</div>
+          <div class="step-content">
+            <strong>Documentar y reflexionar</strong>
+            <p>Escribe tus observaciones en la sección de notas al final de este documento.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Conclusiones -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-title">Conclusiones esperadas</div>
+      </div>
+      <div class="conclusion-grid">
+        <div class="conclusion-item">
+          <i class="ti ti-search" aria-hidden="true"></i>
+          <span>Identificar el uso inseguro de <code>innerHTML</code> como vector de ataque XSS</span>
+        </div>
+        <div class="conclusion-item">
+          <i class="ti ti-shield-check" aria-hidden="true"></i>
+          <span>Aplicar <code>textContent</code> como solución de sanitización del DOM</span>
+        </div>
+        <div class="conclusion-item">
+          <i class="ti ti-check" aria-hidden="true"></i>
+          <span>Validar que el script malicioso ya no se ejecuta tras la corrección</span>
+        </div>
+        <div class="conclusion-item">
+          <i class="ti ti-world" aria-hidden="true"></i>
+          <span>Reflexionar sobre el impacto real del XSS en aplicaciones de producción</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes Section -->
+    <div class="notes-section">
+      <label><i class="ti ti-pencil" style="font-size:13px; margin-right:4px;" aria-hidden="true"></i>Espacio de reflexión del alumno — escribe tus observaciones sobre esta práctica</label>
+      <textarea id="student-notes" placeholder="Describe qué observaste al ejecutar el payload XSS, qué cambió al usar textContent, y cómo relacionas esta vulnerabilidad con OWASP A03:2021..."></textarea>
+      <div class="notes-actions">
+        <button class="btn-primary" onclick="saveNotes()"><i class="ti ti-device-floppy" style="font-size:13px; margin-right:4px;" aria-hidden="true"></i>Guardar notas</button>
+        <button class="btn-secondary" onclick="askClaude()">Consultar a Claude ↗</button>
+        <button class="btn-secondary" onclick="clearNotes()">Limpiar</button>
+      </div>
+      <div class="saved-note" id="save-confirm"><i class="ti ti-check" aria-hidden="true"></i> Notas guardadas correctamente.</div>
+    </div>
+
+    <div class="footer-bar">
+      <div>Seguridad en el Desarrollo de Aplicaciones · <span>OWASP A03:2021</span></div>
+      <div>Práctica individual · Entrega con capturas de pantalla</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function saveNotes() {
+    const notes = document.getElementById('student-notes').value;
+    if (notes.trim()) {
+      localStorage.setItem('xss-practice-notes', notes);
+    }
+    const confirm = document.getElementById('save-confirm');
+    confirm.style.display = 'block';
+    setTimeout(() => confirm.style.display = 'none', 3000);
+  }
+
+  function clearNotes() {
+    document.getElementById('student-notes').value = '';
+    localStorage.removeItem('xss-practice-notes');
+  }
+
+  function askClaude() {
+    const notes = document.getElementById('student-notes').value;
+    if (notes.trim()) {
+      sendPrompt('Revisa mis reflexiones sobre la práctica XSS: "' + notes + '" ¿Qué tan completo está mi análisis desde la perspectiva de OWASP A03:2021?');
+    } else {
+      sendPrompt('Explícame con más detalle cómo el XSS se relaciona con OWASP A03:2021 Injection y qué otros ataques de inyección existen.');
+    }
+  }
+
+  const saved = localStorage.getItem('xss-practice-notes');
+  if (saved) document.getElementById('student-notes').value = saved;
+</script>
